@@ -13,18 +13,11 @@ import { createWebSiteClient } from '../../utils/azureClients';
 import { nonNullProp } from "../../utils/nonNull";
 import { getWorkspaceSetting, updateGlobalSetting } from "../../vsCodeConfig/settings";
 import { type IWebAppWizardContext } from './IWebAppWizardContext';
-import { AzConfigProperty, readAzConfig, type AzConfig } from "./readAzConfig";
 
 const maxNumberOfSites: number = 3;
 const freeTier = 'free';
 
 export async function setPostPromptDefaults(wizardContext: IWebAppWizardContext, siteNameStep: SiteNameStep): Promise<void> {
-    // Reading az config should always happen after prompting because it can cause a few seconds delay
-    const config: AzConfig = await readAzConfig(wizardContext, AzConfigProperty.group, AzConfigProperty.location);
-
-    if (config.location) {
-        await LocationListStep.setLocation(wizardContext, config.location);
-    }
     const location: AzExtLocation = await LocationListStep.getLocation(wizardContext);
 
     let defaultName: string = `appsvc_${wizardContext.newSiteOS}_${location.name}`;
@@ -34,7 +27,7 @@ export async function setPostPromptDefaults(wizardContext: IWebAppWizardContext,
         const simpleTierName = newSkuTier.split(/v[0-9]/)[0].trim();
         defaultName += `_${simpleTierName}`;
     }
-    const defaultGroupName: string = config.group || defaultName;
+    const defaultGroupName: string = defaultName;
     const defaultPlanName: string = defaultName;
 
     try {
