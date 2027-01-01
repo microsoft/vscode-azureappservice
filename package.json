@@ -828,6 +828,10 @@
         "fs-extra": "^8.1.0",
         "tsx": "*"
     },
+    "overrides": {
+        "glob@^13.0.6": "^14.0.9",
+        "serialize-javascript": "^7.1.6"
+    },
     "dependencies": {
         "@azure/arm-appinsights": "^5.0.0-beta.4",
         "@azure/arm-appservice": "^18.0.0",
